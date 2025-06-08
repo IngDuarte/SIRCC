@@ -1,0 +1,97 @@
+from selenium import webdriver
+import time
+import pandas as pd
+from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.support.ui import WebDriverWait       
+from selenium.webdriver.common.by import By       
+from selenium.webdriver.support import expected_conditions as EC
+
+from webdriver_manager.chrome import ChromeDriverManager
+
+
+import os
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome(executable_path=r"C:\Users\ingad\OneDrive\Documentos\MEGA\BOOTS\chromedriver-win64\chromedriver-win64\chromedriver.exe")
+
+#Ajustamos zoom al 25%
+driver.get("chrome://settings/")
+driver.execute_script("chrome.settingsPrivate.setDefaultZoom(0.25);")
+
+# Credenciales
+usuario = '60257749'
+clave = '6ch-8J_J'
+
+
+#Abrimos página SECOP
+driver.get("http://190.131.201.146:8027/identity/Account/Login?ReturnUrl=%2Fidentity%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3DContratacionFront%26redirect_uri%3Dhttp%253A%252F%252F190.131.201.146%253A8027%252FContratacion%252Fauth-callback%26response_type%3Did_token%2520token%26scope%3Dopenid%2520profile%2520email%2520UnidadContratacion%26state%3Dabf76df98e194a48a608860e2d2ed997%26nonce%3Dc2b14ec1313944b08777bba84d196ccc")
+driver.maximize_window()
+
+
+#Digitamos la usuario y contraseña
+driver.find_element('xpath', '//*[@id="Username"]').send_keys(usuario)
+driver.find_element('xpath', '//*[@id="Password"]').send_keys(clave)
+
+#Iniciamos Sesión
+driver.find_element('xpath','//*[@id="login"]/form/div[2]/button').click()
+
+#Esperamos que cargue
+time.sleep(5)
+
+driver.get("http://190.131.201.146:8027/Contratacion/contratos/consultar")
+driver.maximize_window()
+time.sleep(5)
+
+driver.get("http://190.131.201.146:8027/Contratacion/contratos/consultar")
+driver.maximize_window()
+
+time.sleep(5)
+datos = pd.read_excel('CONTRATOS.xlsx')
+
+data_list = []
+
+for row, dato in datos.iterrows():
+    try:
+        print(row)
+        driver.find_element('xpath', '//*[@id="mat-input-0"]').clear()
+        contrato=dato['Contrato']
+        driver.find_element('xpath', '//*[@id="mat-input-0"]').send_keys(contrato)
+        driver.find_element('xpath','//*[@id="consulta-contrato"]/div[2]/div[2]/div/button').click()
+        time.sleep(2)
+       
+        driver.find_element('xpath','//*[@id="mat-tab-label-0-2"]/div').click()
+        time.sleep(3)
+        
+        driver.find_element('xpath','//*[@id="mat-tab-content-0-2"]/div/mat-card[1]/div[3]/table/tbody/tr/td[7]/button/span/mat-icon').click()
+        
+        rp = driver.find_element('xpath','//*[@id="mat-tab-content-0-2"]/div/mat-card[1]/div[3]/table/tbody/tr/td[2]').get_attribute('textContent')
+        fecharp = driver.find_element('xpath', '//*[@id="mat-tab-content-0-2"]/div/mat-card[1]/div[3]/table/tbody/tr/td[3]').get_attribute('textContent')
+        rubrorp = driver.find_element('xpath', '//*[@id="mat-tab-content-0-2"]/div/mat-card[1]/mat-card/div[2]/table/tbody/tr/td[1]').get_attribute('textContent')
+        
+        time.sleep(3)
+        driver.find_element('xpath','//*[@id="mat-tab-label-0-0"]/div').click()
+        time.sleep(3)
+        
+        cdp = driver.find_element('xpath','//*[@id="mat-tab-content-0-0"]/div/mat-card[6]/div[3]/table/tbody/tr/td[1]').get_attribute('textContent')
+        enlacesecop = driver.find_element('xpath', '//*[@id="mat-tab-content-0-0"]/div/mat-card[1]/div[1]/div[4]/div/div/p[2]/a').get_attribute('href')
+        print("Vamos Aqui 02")
+        driver.find_element('xpath','//*[@id="mat-tab-label-0-2"]/div').click()
+       
+        
+         # Almacenar datos en la lista
+        data_list.append({
+            'contrato': contrato,
+            'cdp': cdp,
+            'urlsecop': enlacesecop,
+            'rp': rp,
+            'fecharp': fecharp,
+            'rubrorp': rubrorp})
+        
+    except NoSuchElementException:  #spelling error making this code not work as expected
+        print(row)
+        time.sleep(1)
+        pass
+
+df = pd.DataFrame(data_list)
+df.to_excel('resultados.xlsx', index=False)
+
