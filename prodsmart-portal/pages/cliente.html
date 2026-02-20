@@ -1,0 +1,19 @@
+<section>
+  <div class="section-header">
+    <h2>Dashboard Cliente</h2>
+    <div class="filters">
+      <button id="btn-export-csv" class="btn btn-primary">Exportar CSV</button>
+      <button id="btn-export-summary" class="btn">Descargar resumen</button>
+    </div>
+  </div>
+  <div id="kpi-cliente" class="kpi-grid"></div>
+  <div class="grid two-cols">
+    <div class="card"><h3>Consumo por hora</h3><canvas id="chart-consumo-hora"></canvas></div>
+    <div class="card"><h3>Tendencia de costo</h3><canvas id="chart-costo"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Reportes rápidos</h3>
+    <p>Exporta la información visible para análisis externo.</p>
+    <div id="cliente-table"></div>
+  </div>
+</section>
