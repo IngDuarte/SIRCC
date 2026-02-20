@@ -1,0 +1,24 @@
+<section class="login-wrap">
+  <div class="card login-card">
+    <h1>Acceso ProdSmart Portal</h1>
+    <p>Monitoreo industrial en tiempo real.</p>
+    <form id="login-form" class="grid" autocomplete="off">
+      <label>Usuario
+        <input id="username" name="username" required placeholder="operario01" />
+      </label>
+      <label>Clave
+        <input id="password" name="password" type="password" required placeholder="••••••••" />
+      </label>
+      <label>Demo rápido
+        <select id="demo-user" aria-label="Seleccionar usuario demo">
+          <option value="">Seleccionar...</option>
+          <option value="operario01">Operario</option>
+          <option value="cliente01">Cliente</option>
+          <option value="admin01">Administrador</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+    </form>
+    <small>Credenciales demo: operario01 / cliente01 / admin01 con clave <b>prodsmart</b>.</small>
+  </div>
+</section>

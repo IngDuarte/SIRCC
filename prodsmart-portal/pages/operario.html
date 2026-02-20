@@ -1,0 +1,40 @@
+<section>
+  <div class="section-header">
+    <h2>Dashboard Operario</h2>
+    <div class="filters" id="operario-filters">
+      <select id="f-planta"><option>dimar</option></select>
+      <select id="f-linea"><option>linea1</option><option>linea2</option></select>
+      <select id="f-equipo"><option>marmita1</option><option>llenado1</option><option>energia1</option><option>peso1</option></select>
+      <select id="f-range"><option value="15">15m</option><option value="60" selected>1h</option><option value="1440">24h</option></select>
+    </div>
+  </div>
+
+  <div id="kpi-operario" class="kpi-grid"></div>
+
+  <div class="grid two-cols">
+    <div class="card"><h3>Temperatura</h3><canvas id="chart-temp"></canvas></div>
+    <div class="card"><h3>Corriente</h3><canvas id="chart-current"></canvas></div>
+    <div class="card"><h3>Potencia</h3><canvas id="chart-power"></canvas></div>
+    <div class="card"><h3>Energía acumulada</h3><canvas id="chart-energy"></canvas></div>
+  </div>
+
+  <div class="grid two-cols">
+    <div class="card">
+      <div class="section-header">
+        <h3>Alertas</h3>
+        <div class="filters">
+          <select id="alert-severity"><option value="">Todas</option><option>INFO</option><option>WARN</option><option>CRIT</option></select>
+          <select id="alert-equipo"><option value="">Todos</option><option>marmita1</option><option>llenado1</option><option>energia1</option><option>peso1</option></select>
+        </div>
+      </div>
+      <div id="alert-table"></div>
+    </div>
+    <div class="card">
+      <div class="section-header">
+        <h3>Bitácora</h3>
+        <button id="btn-evento" class="btn btn-primary">Registrar evento</button>
+      </div>
+      <div id="event-log"></div>
+    </div>
+  </div>
+</section>
